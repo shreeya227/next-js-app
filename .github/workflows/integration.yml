@@ -1,8 +1,10 @@
+# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
 
-name: Integration
+name: Integration #what this file denotes
 
-on:
-  push:
+on: #on which event the jobs should be triggered, push and pull are children of the object.
+  push: #push, merge, integration happening trigger
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
@@ -10,42 +12,39 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest  #these are going to run on github servers
 
-    strategy:
+    strategy: #
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [18.x, 20.x, 22.x] # run all the mentioned node versions 
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
-    steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
+    steps: #steps github has to do
+    - uses: actions/checkout@v4  #tells github to checkout to feature branch
+    - name: Use Node.js ${{ matrix.node-version }} #optional
+      uses: actions/setup-node@v4 #set up node env before doing anything
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    - name: "Installing Dependencies"
-      run: npm i
-
-    - name: "Build command"
-      run: npm run build
+    - run: npm i
+    - run: npm run build --if-present #build command
+  
 
   unit-tests:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest  #these are going to run on github servers
 
-    strategy:
+    strategy: #
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [18.x, 20.x, 22.x] # run all the mentioned node versions 
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
-    steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
+    steps: #steps github has to do
+    - uses: actions/checkout@v4  #tells github to checkout to feature branch
+    - name: Use Node.js ${{ matrix.node-version }} #optional
+      uses: actions/setup-node@v4 #set up node env before doing anything
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    - name: "Installing Dependencies"
-      run: npm i
-
-    - name: "Running test cases"
-      run: npm run test
+    - run: npm i
+    - run: npm run test #build command
